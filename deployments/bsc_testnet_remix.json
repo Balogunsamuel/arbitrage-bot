@@ -1,0 +1,9 @@
+{
+  "network": "bsc_testnet",
+  "chainId": 97,
+  "contractAddress": "0x6c7bef8AcCBF72bB96AB7C84d2C3C4Af8587d0Ec",
+  "deploymentMethod": "Remix IDE",
+  "deployedAt": "2025-11-17",
+  "explorer": "https://testnet.bscscan.com/address/0x6c7bef8AcCBF72bB96AB7C84d2C3C4Af8587d0Ec",
+  "status": "active"
+}

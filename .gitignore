@@ -1,0 +1,48 @@
+# Rust
+/target
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# Solidity
+cache/
+out/
+artifacts/
+typechain/
+typechain-types/
+
+# Foundry
+lib/
+broadcast/
+
+# Environment
+.env
+config.toml
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Build artifacts
+dist/
+build/
+
+# Node (if using hardhat alongside)
+node_modules/
+coverage/
+coverage.json

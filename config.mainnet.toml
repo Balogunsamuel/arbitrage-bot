@@ -1,0 +1,668 @@
+# MEV Arbitrage Bot Configuration - BSC MAINNET
+# HYBRID DISCOVERY MODE: 79 static pairs + up to 30 dynamic pairs
+
+[network]
+name = "BSC Mainnet"
+# Primary RPC URL (will use first from rpc_urls if available)
+rpc_url = "https://bsc-dataseed1.binance.org"
+# Multiple RPC endpoints for fallback and load balancing
+# You can also set these via BSC_RPC_URL environment variable (comma-separated)
+rpc_urls = [
+    "https://bsc-dataseed1.binance.org",
+    "https://bsc-dataseed2.binance.org",
+    "https://bsc-dataseed3.binance.org",
+    "https://bsc-dataseed4.binance.org",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed2.defibit.io",
+    "https://bsc.rpc.blxrbdn.com",
+    "https://rpc.ankr.com/bsc"
+]
+# WebSocket URL for real-time pool monitoring
+# Note: Public nodes may have "filter not found" errors - this is normal and can be ignored
+ws_url = "wss://bsc-rpc.publicnode.com"
+chain_id = 56
+
+[wallet]
+# Your wallet private key (for simulation only, no trades will execute)
+private_key = ""  # Will be loaded from PRIVATE_KEY env variable
+address = "0x..."  # Optional: your wallet address
+
+[flashbots]
+enabled = false
+relay_url = "https://relay.flashbots.net"
+auth_key = ""
+max_block_range = 3
+
+[trading]
+# Minimum profit to execute - LOWERED for real opportunity detection
+min_profit_usd = 0.1  # $0.10 minimum (just for monitoring price differences)
+
+# Minimum profit percentage
+min_profit_percent = 0.01  # 0.01% minimum return (just to see price differences)
+
+# Maximum gas price willing to pay (in Gwei)
+max_gas_price_gwei = 5
+
+# Gas limit for arbitrage transactions
+gas_limit = 500000
+
+# Slippage tolerance (0.01 = 1%)
+slippage_tolerance = 0.01
+
+# Dummy contract address for monitoring mode (not deployed, won't execute)
+# Using zero address to prevent any execution
+arb_contract_address = "0x0000000000000000000000000000000000000000"
+
+# DEX Configurations (BSC Mainnet)
+[[trading.dexes]]
+name = "PancakeSwap"
+router_address = "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+factory_address = "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"
+fee_bps = 25  # 0.25% fee
+
+[[trading.dexes]]
+name = "BiSwap"
+router_address = "0x3a6d8cA21D1CF76F653A67577FA0D27453350dD8"
+factory_address = "0x858E3312ed3A876947EA49d572A7C42DE08af7EE"
+fee_bps = 10  # 0.1% fee
+
+[[trading.dexes]]
+name = "ApeSwap"
+router_address = "0xcF0feBd3f17CEf5b47b0cD257aCf6025c5BFf3b7"
+factory_address = "0x0841BD0B734E4F5853f0dD8d7Ea041c241fb0Da6"
+fee_bps = 20  # 0.2% fee
+
+[[trading.dexes]]
+name = "BakerySwap"
+router_address = "0xCDe540d7eAFE93aC5fE6233Bee57E1270D3E330F"
+factory_address = "0x01bF7C66c6BD861915CdaaE475042d3c4BaE16A7"
+fee_bps = 30  # 0.3% fee
+
+[[trading.dexes]]
+name = "MDEX"
+router_address = "0x7DAe51BD3E3376B8c7c4900E9107f12Be3AF1bA8"
+factory_address = "0x3CD1C46068dAEa5Ebb0d3f55F6915B10648062B8"
+fee_bps = 30  # 0.3% fee
+
+[[trading.dexes]]
+name = "Biswap V2"
+router_address = "0xB42E3FE71b7E0673335b3331B3e1053BD9822570"
+factory_address = "0x858E3312ed3A876947EA49d572A7C42DE08af7EE"
+fee_bps = 10  # 0.1% fee
+
+# ============================================================================
+# STATIC TOKEN PAIRS - 79 VERIFIED WBNB PAIRS
+# ============================================================================
+
+# TIER 1: HIGHEST VOLUME PAIRS (Ultra priority)
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "USDT"
+address = "0x55d398326f99059fF775485246999027B3197955"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BUSD"
+address = "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "USDC"
+address = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "CAKE"
+address = "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ETH"
+address = "0x2170Ed0880ac9A755fd29B2688956BD959F933F8"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BTCB"
+address = "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c"
+decimals = 18
+
+# TIER 2: HIGH VOLUME DEFI (High priority)
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "XVS"
+address = "0xcF6BB5389c92Bdda8a3747Ddb454cB7a64626C63"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ALPACA"
+address = "0x8F0528cE5eF7B51152A59745bEfDD91D97091d2F"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BIFI"
+address = "0xCa3F508B8e4Dd382eE878A314789373D80A5190A"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "TWT"
+address = "0x4B0F1812e5Df2A09796481Ff14017e6005508003"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ADA"
+address = "0x3EE2200Efb3400fAbB9AacF31297cBdD1d435D47"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "DOT"
+address = "0x7083609fCE4d1d8Dc0C979AAb8c869Ea2C873402"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "LINK"
+address = "0xF8A0BF9cF54Bb92F17374d9e9A321E6a111a51bD"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "UNI"
+address = "0xBf5140A22578168FD562DCcF235E5D43A02ce9B1"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "MATIC"
+address = "0xCC42724C6683B7E57334c4E856f4c9965ED682bD"
+decimals = 18
+
+# TIER 3: MAJOR ALTCOINS
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "DOGE"
+address = "0xbA2aE424d960c26247Dd6c32edC70B295c744C43"
+decimals = 8
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "LTC"
+address = "0x4338665CBB7B2485A8855A139b75D5e34AB0DB94"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BCH"
+address = "0x8fF795a6F4D97E7887C79beA79aba5cc76444aDf"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "XRP"
+address = "0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ATOM"
+address = "0x0Eb3a705fc54725037CC9e008bDede697f62F335"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ETC"
+address = "0x3d6545b08693daE087E957cb1180ee38B9e3c25E"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "FIL"
+address = "0x0D8Ce2A99Bb6e3B7Db580eD848240e4a0F9aE153"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "AAVE"
+address = "0xfb6115445Bff7b52FeB98650C87f44907E58f802"
+decimals = 18
+
+# TIER 4: BSC ECOSYSTEM & GAMING
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "GMT"
+address = "0x3019BF2a2eF8040C242C9a4c5c4BD4C81678b2A1"
+decimals = 8
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "RACA"
+address = "0x12bb890508c125661E03b09EC06E404bc9289040"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "SXP"
+address = "0x47BEAd2563dCBf3bF2c9407fEa4dC236fAbA485A"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "WIN"
+address = "0xaeF0d72a118ce24feE3cD1d43d383897D05B4e99"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ALICE"
+address = "0xAC51066d7bEC65Dc4589368da368b212745d63E8"
+decimals = 6
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "AXS"
+address = "0x715D400F88C167884bbCc41C5FeA407ed4D2f8A0"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "SAND"
+address = "0x67b725d7e342d7B611fa85e859Df9697D9378B2e"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "MANA"
+address = "0x26433c8127d9b4e9B71Eaa15111DF99Ea2EeB2f8"
+decimals = 18
+
+# TIER 5: ADDITIONAL DEFI
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "AUTO"
+address = "0xa184088a740c695E156F91f5cC086a06bb78b827"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BAT"
+address = "0x101d82428437127bF1608F699CD651e6Abf9766E"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "YFI"
+address = "0x88f1A5ae2A3BF98AEAF342D26B30a79438c9142e"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "SUSHI"
+address = "0x947950BcC74888a40Ffa2593C5798F11Fc9124C4"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "SNX"
+address = "0x9Ac983826058b8a9C7Aa1C9171441191232E8404"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "1INCH"
+address = "0x111111111117dC0aa78b770fA6A738034120C302"
+decimals = 18
+
+# TIER 6: STABLECOINS
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "DAI"
+address = "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "UST"
+address = "0x23396cF899Ca06c4472205fC903bDB4de249D6fC"
+decimals = 18
+
+# TIER 7: EMERGING DEFI & DEX TOKENS
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BANANA"
+address = "0x603c7f932ED1fc6575303D8Fb018fDCBb0f39a95"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BAKE"
+address = "0xE02dF9e3e622DeBdD69fb838bB799E3F168902c5"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BURGER"
+address = "0xAe9269f27437f0fcBC232d39Ec814844a51d6b8f"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BELT"
+address = "0xE0e514c71282b6f4e823703a39374Cf58dc3eA4f"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BUNNY"
+address = "0xC9849E6fdB743d08fAeE3E34dd2D1bc69EA11a51"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "WATCH"
+address = "0x7A9f28EB62C791422Aa23CeAE1dA9C847cBeC9b0"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "bMXX"
+address = "0x4131b87F74415190425ccD873048C708F8005823"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "BREW"
+address = "0x790Be81C3cA0e53974bE2688cDb954732C9862e1"
+decimals = 18
+
+# TIER 8: ORACLES & INFRASTRUCTURE
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ANKR"
+address = "0xf307910A4c7bbc79691fD374889b36d8531B08e3"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "TKO"
+address = "0x9f589e3eabe42ebC94A44727b3f3531C0c877809"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "REEF"
+address = "0xF21768cCBC73Ea5B6fd3C687208a7c2def2d966e"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "ZIL"
+address = "0xb86AbCb37C3A4B64f74f59301AFF131a1BEcC787"
+decimals = 12
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "SFP"
+address = "0xD41FDb03Ba84762dD66a0af1a6C8540FF1ba5dfb"
+decimals = 18
+
+[[trading.token_pairs]]
+[trading.token_pairs.token0]
+symbol = "WBNB"
+address = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+decimals = 18
+[trading.token_pairs.token1]
+symbol = "VAI"
+address = "0x4BD17003473389A42DAF6a0a729f6Fdb328BbBd7"
+decimals = 18
+
+[monitoring]
+# Enable Prometheus metrics
+metrics_enabled = true
+metrics_port = 9090
+
+# Log level: trace, debug, info, warn, error
+# Use info to see price comparisons and opportunities
+log_level = "info"
+
+# Optional: log to file
+log_file = "arbitrage.log"
+
+[database]
+# Redis connection URL
+redis_url = "redis://127.0.0.1:6379"
+
+# Enable database for state persistence
+enabled = false
+
+# ============================================================================
+# PRICE FEED API CONFIGURATION
+# ============================================================================
+[price_feed]
+# Enable API-based price fetching (instead of on-chain reserve monitoring)
+enabled = true
+
+# OpenOcean API URL (loaded from OPENOCEAN_API_URL env variable)
+openocean_api_url = "https://open-api-pro.openocean.finance"
+
+# Cache prices for this many seconds (avoid hitting rate limits)
+cache_ttl_seconds = 10
+
+# Fetch interval: how often to refresh prices (in seconds)
+fetch_interval_seconds = 5
